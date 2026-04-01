@@ -1,0 +1,440 @@
+/* --- RESET & BASIC SETUP --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #d7ffa9; /* Hijau Muda */
+    background-image: repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(255, 255, 255, 0.3) 20px, rgba(255, 255, 255, 0.3) 22px);
+    background-attachment: fixed;
+    color: #f64083; /* Pink Khas */
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* --- NAVIGATION --- */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 10%;
+    background: rgba(255, 255, 255, 0.95);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+nav .logo {
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li {
+    margin-left: 20px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #f64083;
+}
+
+/* --- HERO SECTION --- */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-color: #ffb0cd; /* Pink Hero */
+    background-image: radial-gradient(rgba(255, 255, 255, 0.3) 15%, transparent 16%), radial-gradient(rgba(255, 255, 255, 0.3) 15%, transparent 16%);
+    background-size: 30px 30px;
+    background-position: 0 0, 15px 15px;
+    color: white;
+    padding: 0 10%;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    max-width: 800px;
+}
+
+.hero h1 span {
+    color: #f64083;
+    display: block;
+    text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.5);
+}
+
+.hero p {
+    margin-top: 20px;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* --- LOVE BUTTON --- */
+.love-container {
+    margin-top: 100px;
+    display: flex;
+    justify-content: center;
+}
+
+.btn-love {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    background-color: #d7ffa9;
+    transform: rotate(-45deg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    box-shadow: -8px 8px 15px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.btn-love::before, .btn-love::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background-color: #d7ffa9;
+    border-radius: 50%;
+}
+
+.btn-love::before { top: -50px; left: 0; }
+.btn-love::after { top: 0; right: -50px; }
+
+.btn-love span {
+    transform: rotate(45deg);
+    color: #f64083;
+    font-weight: bold;
+    position: absolute;
+    z-index: 10;
+}
+
+.btn-love:hover {
+    transform: rotate(-45deg) scale(1.1);
+}
+
+/* --- TRANSITION DECORATION --- */
+.transisi-pink-hijau {
+    height: 150px;
+    background: linear-gradient(to bottom, #ffb0cd, #d7ffa9);
+    margin-top: -2px;
+}
+
+/* --- ABOUT SECTION (FOTO KIRI, TEKS KANAN) --- */
+.about-section {
+    padding: 80px 10% 100px;
+    clear: both;
+}
+
+.about-flex-container {
+    display: flex;
+    align-items: flex-start; /* Sejajar dari atas */
+    gap: 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* FOTO PROFIL: Diperbesar, POLOS TANPA SHADOW/BORDER PINK */
+.about-profile-frame {
+    flex: 1.2;
+}
+
+.about-profile-frame img {
+    width: 100%;
+    max-width: 500px; /* Diperbesar */
+    border-radius: 20px;
+    display: block;
+    box-shadow: none; /* Shadow dihapus */
+    border: none;     /* Border dihapus */
+}
+
+.about-text-content {
+    flex: 1.5;
+    text-align: left;
+}
+
+.about-header-img {
+    margin-bottom: 20px;
+}
+
+.about-header-img img {
+    max-width: 350px;
+    width: 100%;
+}
+
+.about-description p {
+    text-align: justify; /* Rata Kanan Kiri */
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.about-extra h3 {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+/* CREATIVE FOCUS BUTTONS */
+.focus-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 45px; /* JARAK ANTARA FOCUS DAN TOOLS */
+}
+
+.btn-focus {
+    display: inline-block;
+    padding: 8px 18px;
+    background: #f64083;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-size: 0.85rem;
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+.btn-focus:hover {
+    transform: scale(1.05);
+    background: #d1306a;
+}
+
+/* TOOLS HEADER (SUB-TEXT) */
+.tools-header h3 {
+    margin-bottom: 2px;
+}
+
+.tools-header p {
+    font-size: 0.85rem;
+    font-weight: 400; /* Normal, tidak bold */
+    color: #f64083;
+    opacity: 0.8; /* Sedikit pudar */
+    margin-bottom: 15px;
+    display: block;
+}
+
+/* TOOLS GRID (CLICKABLE INISIALPs, Fg, Cc, dll) */
+.tools-grid-3d {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.tool-card-3d {
+    width: 65px;
+    height: 65px;
+    background-color: #fdfd96; /* Kuning Muda */
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 4px 4px 0px #f64083; /* Bayangan Pink Tebal */
+    transition: 0.3s ease;
+    cursor: pointer;
+    text-decoration: none; /* Hilangkan garis bawah link */
+}
+
+.tool-card-3d span {
+    color: #f64083;
+    font-weight: 800;
+    font-size: 1.3rem;
+    letter-spacing: -1px;
+}
+
+.tool-card-3d:hover {
+    transform: translateY(-5px);
+    background-color: white;
+    box-shadow: 6px 6px 0px #f64083;
+}
+
+/* --- MY PROJECTS SECTION (6 CLICKABLE CARDS) --- */
+.projects {
+    padding: 100px 10%;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    color: #f64083;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.project-card {
+    background: white;
+    padding: 40px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    color: #f64083;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.project-initial {
+    width: 80px;
+    height: 80px;
+    background: #fdfd96;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 900;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    box-shadow: 5px 5px 0px #f64083;
+}
+
+.project-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+}
+
+.project-card p {
+    font-size: 0.9rem;
+    color: #777;
+}
+
+.project-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 20px 40px rgba(246, 64, 131, 0.2);
+}
+
+/* --- EDUCATION SECTION (SIDE-BY-SIDE) --- */
+.education-section {
+    padding: 100px 10%;
+    text-align: center;
+}
+
+.edu-flex-container {
+    display: flex;
+    gap: 40px;
+    margin-top: 40px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.edu-column {
+    flex: 1;
+    text-align: left;
+}
+
+.edu-info {
+    margin-bottom: 20px;
+    padding-left: 15px;
+    border-left: 5px solid #f64083;
+}
+
+.edu-info strong {
+    font-size: 1.2rem;
+    color: #f64083;
+}
+
+.edu-map-box {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* --- TRANSITION GREEN-YELLOW --- */
+.transisi-hijau-kuning {
+    height: 150px;
+    background: linear-gradient(to bottom, #d7ffa9, #fdfd96);
+}
+
+/* --- CONTACT SECTION --- */
+.contact {
+    padding: 100px 10%;
+    background-color: #fdfd96;
+    text-align: center;
+}
+
+.contact-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.btn-contact {
+    padding: 15px 35px;
+    background: #f64083;
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-contact:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(246, 64, 131, 0.3);
+}
+
+/* --- FOOTER --- */
+footer {
+    padding: 25px;
+    text-align: center;
+    background: #ffffff;
+    font-size: 0.9rem;
+}
+
+/* --- RESPONSIVE DESIGN --- */
+@media (max-width: 900px) {
+    .about-flex-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .about-profile-frame {
+        margin-bottom: 30px;
+    }
+    
+    .about-profile-frame img {
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    .about-description p {
+        text-align: center;
+    }
+    
+    .about-header-img {
+        margin: 0 auto 20px;
+    }
+    
+    .tools-grid-3d, .focus-grid {
+        justify-content: center;
+    }
+    
+    .edu-flex-container {
+        flex-direction: column;
+    }
+}
